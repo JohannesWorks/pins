@@ -52,6 +52,7 @@ This allows you to safely return to a stable release if needed.
 - Canceling a native Nikon automatic shutter exposure no longer sends an unsupported Bulb termination command that could terminate N.I.N.A.
 
 ## Improvements
+- The advanced sequencer now keeps the last 100 configuration edits in memory with Undo, Redo and an Edit History sidebar tab showing affected items, their locations and before/after values. History remains available during unlocked execution and preserves sequence objects and unrelated progress. Standard plugin fields participate automatically; custom plugin editors can opt in through the editor history context. The history list keeps its rows stable during editing and replay. Entries name the edited item and show compact locations, position changes and readable selection labels. Full paths can be expanded without navigating history, and moves omit incidental shifts of neighboring items. Field edits inside compound instructions such as Smart Exposure use the visible instruction's name and position. Core editor coverage includes compound exposure and flat inputs, expression text and stepper controls, coordinate fields, time-provider changes and programmable meridian-flip action sets. Optional custom property and attachment-state providers let plugins capture configuration side effects through the same path as core entities; ordinary fields need no additional interface. Template-instance edits and custom editors now resolve the correct history independently of focus. Whole-target undo preserves the sign of zero declination. Replay keeps history available for retry when a failed edit has been fully rolled back.
 - "Cool Camera" now waits until the sensor enters the target temperature tolerance whether approaching from above or below.
 - The Legacy Sequencer can now reset progress for every target in the current Target Set with one confirmed action.
 - URLs throughout the application can now be copied from their right-click context menu.
@@ -69,6 +70,7 @@ This allows you to safely return to a stable release if needed.
 - Clicking on slew Alt/Az in the Mount equipment page with Mount drivers that do not support slewing to Alt/Az, will now fallback to slewing to RA/Dec coordinates instead of doing nothing.
 - The manual focuser step buttons now use configurable multipliers. Users can adjust the small step (default 0.5x) and large step (default 5.0x) multipliers in Options > Imaging > Autofocus.
 - Debayer algorithm has been optimized to work fast even on older CPUs
+- Star detection and image statistics calculations have been optimized to process pixels in parallel using SIMD vectorization, resulting in a significant speedup on most CPUs.
 - DSLR RAW conversion now uses LibRaw instead of the legacy DCRaw and FreeImage converters.
 - Native Nikon and Canon camera drivers can now be configured to use the file format selection, such as FITS or XISF, instead of always saving native camera RAW files.
 - Sky brightness readings in the Weather device windows have been increased from 2 decimal places to 5 so that measurements obtained in low light conditions are adequately displayed.
